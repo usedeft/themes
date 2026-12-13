@@ -35,6 +35,6 @@
 }
 .deft-app:not(.deft-touch) .deft-editor > .deft-breadcrumbs,
 .deft-app:not(.deft-touch) .deft-viewer-bar.docked,
-.deft-app:not(.deft-touch) .deft-editor:not(:has(.deft-note-title)) .deft-find.deft-popover {
+.deft-app:not(.deft-touch) .deft-editor .deft-find.deft-popover {
 	background-color: var(--background);
 }

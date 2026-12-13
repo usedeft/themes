@@ -156,6 +156,7 @@ Three font families are bundled: `'Inter Variable'`, `'Lilex Variable'` and `'Li
 - `.deft-sync-footer`
 - `.deft-main`
 - `.deft-editor`
+- `.deft-editor-body`
 - `.deft-editor-buttons`
 
 ### Note

@@ -67,8 +67,11 @@
 	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
-:root {
+.deft-app:not(.deft-phone) {
 	--system-bar-background: transparent;
+}
+.deft-phone {
+	--system-bar-background: var(--background);
 }
 
 .deft-toolbar {
@@ -121,6 +124,12 @@
 .deft-viewer-bar.docked {
 	border-bottom: 1px dashed var(--editor-border);
 }
+.deft-app .deft-editor .deft-find.deft-popover {
+	border-bottom: 1px dashed var(--editor-border);
+}
+.deft-editor:has(.deft-find) > .deft-breadcrumbs {
+	border-bottom-color: transparent;
+}
 .deft-viewer-bar.docked {
 	background-color: var(--viewer-background);
 }
@@ -142,11 +151,46 @@
 	margin-bottom: 0;
 }
 .deft-phone.deft-chrome-hidden .deft-statusbar:not([role='toolbar']) {
-	margin-bottom: calc(-8px - 44px);
-	translate: 0 calc(var(--safe-area-bottom, env(safe-area-inset-bottom)) + 24px);
+	margin-bottom: calc(-8px - 44px - var(--safe-area-bottom, env(safe-area-inset-bottom)));
+	translate: 0 24px;
 }
 .deft-phone .deft-editor > .deft-breadcrumbs {
 	background: var(--editor-background);
+	border-radius: 12px 12px 0 0;
+}
+.deft-phone .deft-editor:has(> .deft-breadcrumbs)::before {
+	content: '';
+	position: absolute;
+	inset: 0 0 auto;
+	z-index: 1;
+	height: calc(var(--note-top, 0px) + 12px);
+	background: var(--system-bar-background);
+	pointer-events: none;
+	transition: translate var(--chrome-ms) var(--chrome-ease);
+}
+.deft-phone.deft-chrome-hidden .deft-editor:has(> .deft-breadcrumbs)::before {
+	translate: 0 calc(-1 * (var(--note-top, 0px) + var(--toolbar-height)));
+}
+@media (prefers-reduced-motion: reduce) {
+	.deft-phone .deft-editor:has(> .deft-breadcrumbs)::before {
+		transition: none;
+	}
+}
+.deft-app.deft-phone .deft-editor .deft-find.deft-popover {
+	background-color: var(--editor-background);
+}
+.deft-touch:not(.deft-phone) .deft-workspace {
+	--editor-background: var(--background);
+}
+:root[data-mode='light'] .deft-touch:not(.deft-phone) .deft-editor {
+	--editor-background: #ffffff;
+}
+:root[data-mode='dark'] .deft-touch:not(.deft-phone) .deft-editor {
+	--editor-background: #282c34;
+}
+.deft-touch:not(.deft-phone) .deft-sidebar {
+	margin-bottom: var(--safe-area-bottom, env(safe-area-inset-bottom));
+	padding-bottom: 0;
 }
 .deft-phone .deft-sidebar {
 	border-radius: 0;
